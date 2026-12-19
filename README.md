@@ -11,6 +11,34 @@ physical thing for a setting sun.
 The icon in the panel is a sun disc painted in the exact blackbody color
 of the current slider position (white at noon, deep orange at 0%).
 
+## Run
+
+```sh
+./luxflux            # tray app (xfce4-panel systray)
+```
+
+Needs: `python3-gi` + GTK3 (tray), and `xgamma` (package `xorg-x11-utils`;
+falls back to `xrandr` if `xgamma` is missing).
+
+- **click the sun icon** → a small borderless popup appears next to the
+  panel with the slider. Drag it — changes apply live and are saved.
+  It closes by clicking elsewhere or pressing Escape.
+- **Enabled** checkbox: off restores your original gamma and stops applying.
+- **Quit**: always restores the gamma the screen had when luxflux started.
+- The shebang is pinned to `/usr/bin/python3` on purpose: Debian/Ubuntu's
+  `python3-gi` installs into `/usr/lib/python3/dist-packages`, which
+  pyenv/conda interpreters don't see.
+
+### CLI (for keybindings, scripts, no tray)
+
+```sh
+luxflux set 35      # apply 35% now and save
+luxflux neutral     # same as: set 100
+luxflux on / off    # enable / disable (off restores original gamma)
+luxflux show        # print backend, state and the exact xgamma command
+luxflux autostart   # install ~/.config/autostart/luxflux.desktop
+```
+
 ## The curve
 
 Slider `s ∈ [0,1]` maps onto the sun:
@@ -50,34 +78,6 @@ the most — dim and warm.
 
 `xgamma` semantics (verified on real hardware by probing the actual
 XF86VidMode ramps): value `g` ⇒ ramp `in^(1/g)`, so `g < 1` darkens.
-
-## Run
-
-```sh
-./luxflux            # tray app (xfce4-panel systray)
-```
-
-Needs: `python3-gi` + GTK3 (tray), and `xgamma` (package `xorg-x11-utils`;
-falls back to `xrandr` if `xgamma` is missing).
-
-- **click the sun icon** → a small borderless popup appears next to the
-  panel with the slider. Drag it — changes apply live and are saved.
-  It closes by clicking elsewhere or pressing Escape.
-- **Enabled** checkbox: off restores your original gamma and stops applying.
-- **Quit**: always restores the gamma the screen had when luxflux started.
-- The shebang is pinned to `/usr/bin/python3` on purpose: Debian/Ubuntu's
-  `python3-gi` installs into `/usr/lib/python3/dist-packages`, which
-  pyenv/conda interpreters don't see.
-
-### CLI (for keybindings, scripts, no tray)
-
-```sh
-luxflux set 35      # apply 35% now and save
-luxflux neutral     # same as: set 100
-luxflux on / off    # enable / disable (off restores original gamma)
-luxflux show        # print backend, state and the exact xgamma command
-luxflux autostart   # install ~/.config/autostart/luxflux.desktop
-```
 
 ## XFCE notes
 
